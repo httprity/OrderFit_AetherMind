@@ -62,17 +62,6 @@ All financial calculations are performed by the deterministic engine, not the la
 - **AI:** OpenAI GPT-4.1 mini
 - **Architecture:** Modular, event-driven financial simulation
 
-## Getting Started
-
-*Installation, environment configuration, and development commands to be documented according to the repository's actual implementation.*
-
-## Screenshots
-
-*Application screenshots to be added from available project assets.*
-
-## Testing
-
-The financial engine is validated through automated tests and reference scenarios covering cash flow calculations, payment optimization, financial risk assessment, and edge cases.
 
 ## Team
 
