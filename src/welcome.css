@@ -1,0 +1,45 @@
+main.welcome {
+  min-height: 100svh;
+  display: grid;
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(1.25rem, 4svh, 2.25rem)) max(1.5rem, env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + 1.5rem) max(1.5rem, env(safe-area-inset-left, 0px));
+  background: white;
+  color: var(--ink);
+}
+
+.welcome-inner { grid-template-rows: auto minmax(min-content, 1fr) auto; gap: clamp(1rem, 3svh, 1.75rem); }
+.welcome-logo img { clip-path: inset(17% 9% 22% 4%); filter: contrast(1.12); }
+.welcome-hero { max-width: min(26rem, 58svh); }
+.welcome-copy { margin-top: clamp(.25rem, 1svh, .75rem); }
+.welcome-copy h1 { font-size: clamp(1.875rem, 8vw, 2.125rem); line-height: 1.01; letter-spacing: -.05em; }
+.welcome-cta { background: #bf4314; color: white; transition: transform 150ms ease, background-color 150ms ease; }
+.welcome-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.welcome-cta:hover { background: #aa3911; }
+.welcome-cta:active { transform: scale(.98); }
+.welcome-cta span { transition: transform 150ms ease; }
+.welcome-cta:is(:hover, :active) span { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-logo { animation: welcome-fade 350ms ease both; }
+  .welcome-hero { animation: welcome-fade 500ms ease 100ms both; }
+  .welcome-backing, .welcome-card { transform-origin: center; animation: welcome-assemble 600ms cubic-bezier(.2,.75,.25,1) 180ms both; }
+  .welcome-card { animation-delay: 260ms; }
+  .welcome-line { stroke-dasharray: 1; animation: welcome-draw 600ms ease 500ms both; }
+  .welcome-check { transform-origin: 268px 232px; animation: welcome-assemble 330ms ease-out 870ms both; }
+  .welcome-float { animation: welcome-float 4s ease-in-out 1.3s 1; }
+  .welcome-copy { animation: welcome-assemble 450ms ease 520ms both; }
+  .welcome-cta { animation: welcome-fade 400ms ease 360ms both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-cta, .welcome-cta span { transition: none; }
+  .welcome-cta:active, .welcome-cta:is(:hover, :active) span { transform: none; }
+}
+
+@keyframes welcome-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes welcome-assemble {
+  from { opacity: 0; transform: translateY(8px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes welcome-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes welcome-float { 50% { transform: translateY(-4px); } }

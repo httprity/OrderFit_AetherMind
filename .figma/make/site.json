@@ -1,0 +1,11 @@
+{
+  "title": "orderfit_UX_Revised",
+  "description": "The app’s features and purpose aren’t specified here, so its functionality and intended users can’t be accurately described.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
