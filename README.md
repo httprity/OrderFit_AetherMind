@@ -76,8 +76,5 @@ The financial engine is validated through automated tests and reference scenario
 
 ## Team
 
-Built by Team OrderFit.
+Built by Team AUSThir.
 
----
-
-**Better orders. Safer decisions.**
